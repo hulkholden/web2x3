@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "web2x3"
+version = "0.1.0"
+description = "Snapshot web pages (with math & diagrams) to Xteink X3 (.xtch) and upload to CrossPoint"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Paul Holden" }]
+keywords = ["xteink", "x3", "crosspoint", "xtch", "ereader", "eink"]
+dependencies = [
+    "pillow>=10.0.0",
+    "pypdfium2>=4.30.0",
+    "websockets>=12.0",
+    "numpy>=1.26.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/hulkholden/web2x3"
+Repository = "https://github.com/hulkholden/web2x3"
+
+[project.scripts]
+web2x3 = "web2x3:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/web2x3"]

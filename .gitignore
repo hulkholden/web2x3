@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Generated outputs & previews
+out/
+*.xtch
+*.xtc
+*.pdf
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
