@@ -1,8 +1,8 @@
 # web2x3
 
-Snapshot web pages — including **LaTeX/KaTeX/MathJax equations, SVGs, plots, and tables** — into native **528 × 792** 4-level grayscale **`.xtch`** files for the **Xteink X3** running [CrossPoint](https://crosspointreader.com/), and upload them directly over Wi-Fi.
+Snapshot web pages — articles, documentation, Wikipedia entries, or technical posts with **equations, diagrams, plots, and tables** — into pre-rendered 4-level grayscale **`.xtch`** files for **Xteink** e-readers (defaulting to the **X3** at **528 × 792**, with support for the X4 and custom sizes) running [CrossPoint](https://crosspointreader.com/), and optionally upload them directly over Wi-Fi.
 
-Standard web-to-EPUB clippers work well for plain prose, but lightweight ESP32 EPUB renderers struggle with KaTeX/MathJax math and SVG diagrams. `web2x3` uses your local Chrome/Chromium in headless mode to typeset and paginate the article cleanly for a 3.7" e-ink screen, rasterizes each page to 4-shade grayscale `.xtch` bitplanes with an auto-extracted chapter TOC, and pushes the file straight to your reader.
+Standard web-to-EPUB clippers work well for plain text, but lightweight e-reader EPUB engines often struggle with complex layouts, KaTeX/MathJax math, SVGs, and tables. `web2x3` uses your local Chrome/Chromium in headless mode to typeset and paginate any webpage for a pocket e-ink screen, rasterizes each page to 4-shade grayscale `.xtch` bitplanes with an auto-extracted chapter TOC, and pushes the file straight to your reader.
 
 ## Requirements
 
@@ -23,13 +23,13 @@ uv sync
 Snapshot a webpage and upload it straight to `/Web/` on `http://crosspoint.local`:
 
 ```bash
-uv run web2x3 https://alexwang.ai/posts/associative-memory/ --upload
+uv run web2x3 'https://en.wikipedia.org/wiki/Transformer_(deep_learning)' --upload
 ```
 
 Or save locally without uploading:
 
 ```bash
-uv run web2x3 https://alexwang.ai/posts/associative-memory/ -o associative-memory.xtch
+uv run web2x3 'https://en.wikipedia.org/wiki/Transformer_(deep_learning)' -o transformer.xtch
 ```
 
 ### Common options
